@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: leoni-postgres
+    environment:
+      POSTGRES_DB: leoni_db
+      POSTGRES_USER: leoni_user
+      POSTGRES_PASSWORD: leoni_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - leoni_data:/var/lib/postgresql/data
+
+volumes:
+  leoni_data:
